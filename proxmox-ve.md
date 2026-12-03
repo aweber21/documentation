@@ -22,7 +22,8 @@ This file contains all of the relevant information regarding Proxmox VE.
 4.4\. [Enable IOMMU](#44-enable-iommu)  
 4.5\. [Update GRUB For UEFI](#45-update-grub-for-uefi)  
 4.6\. [Adjust Power Settings For Laptops](#46-adjust-power-settings-for-laptops)
-4.7\. [Reserve IP Address On Router](#47-reserve-ip-address-on-router)  
+4.7\. [Offloading and EEE Configuration](#410-offloading-and-eee-configuration)  
+4.8\. [Reserve IP Address On Router](#48-reserve-ip-address-on-router)  
 5\. [Web Interface](#5-web-interface)  
 5.1\. [Cluster, Nodes, Networks, and Storage](#51-cluster-nodes-networks-and-storage)  
 
@@ -245,7 +246,54 @@ This kernel parameter makes the screen shut off after 30 seconds of inactivity.
 Pressing a key on the keyboard will wake it back up if access to the terminal on
 the laptop itself is needed.
 
-### 4.7. Reserve IP Address On Router
+### 4.7. Offloading and EEE Configuration
+
+By default, Linux network interfaces usually utilize segmentation and checksum
+offloading to to reduce CPU usage by allowing the kernel to perform
+optimizations.
+
+TCP Segmentation Offload (TCP) lets the NIC split large TCP chunks into small
+packets instead of the OS.
+Generic Segmentation Offload (GSO) defers packet splitting in the kernel until
+right before transmit, or to the NIC.
+Generic Receive Offload (GRO) coalesces incoming packets in the kernel to reduce
+per-packet processing overhead.
+Checksum Offload (TX/RX) disables transmit and receive checksum offloading on
+the NIC hardware.
+
+Keeping TSO and GSO enabled usually maximizes throughput on normal servers, but
+there are some situations where they may want to be disabled. Two situations
+where you would turn them off is if there are buggy NIC drivers or hardware
+hangs, and virtualization, bridging, or firewall quirks. If you see that data
+transfer is slow or hardware hangs when trying to copy many files, it may be
+worth it to try and turn them off to test.
+
+For certain hardware, it may also be beneficial to disable GRO and TX/RX if the
+interface is slow or hangs. To apply this change immediately, run the command
+`ethtool -K nic0 tso [off/on] gso [off/on] gro [off/on] tx [off/on] rx [off/on]`
+
+To make it permanent, edit the '/etc/network/interfaces' file under the
+interface you're modifying, like "iface nic0 inet manual", and add a "post-up"
+hook directive that runs this command. These commands are indented by a tab
+underneath the "iface" line.
+
+`    post-up /sbin/ethtool -K nic0 tso [off/on] gso [off/on] gro [off/on] tx [off/on] rx [off/on]`
+
+Energy-Efficient Ethernet (EEE) is a set of Ethernet enhancements that lowers
+power consumption during periods of low or idle network traffic. This may also
+be beneficial to disable if errors are occurring. To apply this change
+immediately, run the command `ethtool --set-eee nic0 eee [on/off] 2>/dev/null`
+
+To make it permanent, add a similar "post-up" hook directive like the offloading
+command above.
+
+`    post-up /sbin/ethtool --set-eee nic0 eee [on/off] || true`
+
+If the interface is currently hung, follow this up with `ifreload -a` to bring
+it back up. If LXCs and VMs are unable to be accessed still, they need to be
+fully shut down and then turned back on to reattach the "tap" interfaces.
+
+### 4.8. Reserve IP Address On Router
 
 Refer to [Reserve IP Address On Router](common-procedures.md#43-reserve-ip-address-on-router)
 reserve the desired IP address for the new Proxmox VE system.
