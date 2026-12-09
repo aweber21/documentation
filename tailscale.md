@@ -19,8 +19,9 @@ This file contains all of the relevant information regarding Tailscale.
 4.2.1\. [Disable Key Expiry](#421-disable-key-expiry)  
 4.2.2\. [Configure Subnet Router](#422-configure-subnet-router)  
 4.2.3\. [Configure Exit Node](#423-configure-exit-node)  
-4.3\. [Reserve IP Address On Router](#44-reserve-ip-address-on-router)  
-5\. [Customization](#5-customization)  
+4.3\. [Reserve IP Address On Router](#43-reserve-ip-address-on-router)  
+5\. [Configuration](#5-configuration)  
+5.1\. [Add Devices to Tailnet](#51-add-devices-to-tailnet)  
 
 ## 1. Tailscale
 
@@ -81,9 +82,6 @@ more secure than allowing any device to join if provided the correct link.
 
 This section highlights the installation process for a new Tailscale
 installation.
-
-**NOTE**: Some of these steps will likely have been completed for you if the
-Proxmox VE Helper Script was used.
 
 ### 3.1. Create Linux Container
 
@@ -154,7 +152,7 @@ Refer to [Debian Container Configuration](common-procedures.md#41-debian-contain
 to configure the Debian Linux Container.
 
 Make sure to create a Tailscale Administrator account with the username of
-"tailscale_admin".
+"tailscale_admin". There is no need to install Docker.
 
 ### 4.2. Install Tailscale
 
@@ -221,4 +219,10 @@ reserve the desired IP address for the new Tailscale LXC.
 
 ## 5. Customization
 
-This section highlights the customization of the Tailscale service.
+This section highlights the configuration of the Tailscale service.
+
+### 5.1. Add Devices to Tailnet
+
+Log in to your Tailnet at "https://tailscale.com" by clicking the 'Login' button
+in the top right. Sign in with a provider. Follow the steps to add devices to a
+tailnet.
