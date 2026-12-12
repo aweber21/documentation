@@ -174,19 +174,60 @@ Before proceeding, make sure that IOMMU is enabled on the Proxmox VE host
 system. Make sure to add `iommu=pt` to '/etc/default/grub' and run
 `update-grub`.
 
-Also, add `vfio`, `vfio_iommu_type1`, and `vfio_pci` to '/etc/modules' with
-each on separate lines and run `update-initramfs -u -k all`.
+Also, create a new file in '/etc/modules-load.d' called 'vfio.conf' and add
+`vfio`, `vfio_iommu_type1`, `vfio_pci`, and `vfio_virqfd` with each on separate
+lines and run `update-initramfs -u -k all`. This can be verified on next boot
+with `lsmod`.
+
 **NOTE**: This may require you to install the 'grub-efi-amd64' package using
 `apt install grub-efi-amd64`.
 
-Navigate to the TrueNAS VM's 'Hardware' menu. At the top, click 'Add' and select
-'PCI Device'. Select 'Raw Device' and select your system's HBA. Check
-'All Functions' and 'Add' to pass-through the HBA.
+Before moving forward, it is recommended to update the firmware for the HBA if
+it is not the latest firmware already. To do this, locate the latest firmware
+for your HBA and make sure it is flashed to IT mode. For example, the latest
+firmware for LSI 9300-8i is 16.00.12.00 IT. This can usually be done from
+Proxmox directly as described below.
 
-After the HBA is added, they should now appear in the TrueNAS VM 'Hardware'
+First verify that the HBA isn't bound to vfio-pci by running `lscpi -nnk | grep
+-A 4 -i sas` and verifying the HBA's kernel driver is not "vfio-pci'. Then,
+download the correct installer and firmware images. For example, the installer
+for LSI 9300-8i is "sas3flash". This is usually done by downloading to your
+machine and using `scp` to copy it over to Proxmox. Put it in a folder, like
+'/firmware' for safe keeping. Use the installer to install the firmware. You may
+need to reboot for the firmware to fully take effect.
+
+**NOTE**: You may need to download the "unzip" utility by running `apt install
+unzip` to unzip the installer and firmware.
+
+It is recommended to create a "Resource Mapping" for your Host Bus Adapter in
+order to give your HBA a more readable name, as well as offering the ability to
+map equivalent devices across different cluster nodes. To do this, navigate to
+the 'Resource Mappings' menu under the 'Database' menu. Under the 'PCI Devices'
+list, click the 'Add' button in the top left corner. Select the HBA under the
+device list, give it a name like "LSI_9300-8i", and click the 'Create' button in
+the bottom right.
+
+**NOTE**: You may see a warning that "A selected device is not in a separate
+IOMMU group, make sure this is intended". This is to let you know that if the
+device is passed through, any other device in the IOMMU group will also. Verify
+you aren't going to lose access to other devices you may need for other VMs.
+
+Navigate to the TrueNAS VM's 'Hardware' menu. At the top, click 'Add' and select
+'PCI Device'. Select 'Mapped Device' if you configured a "Resource Mapping", or
+'Raw Device' if not, and select your system's HBA. Check 'All Functions' if
+using a "Raw Device". Click 'Add' to pass-through the HBA.
+
+After the HBA is added, it should now appear in the TrueNAS VM 'Hardware'
 menu. Also, in the TrueNAS web interface, if you navigate to 'Storage' on the
 left side and then to 'Disks' on the top right, you should be able to see the
 boot drive and all of the drives you just added.
+
+**NOTE**: You may need to disable "ROM-Bar" if the TrueNAS VM fails to boot or
+detect the HBA.
+
+**NOTE**: There may be some problems with your specific motherboard and HBA
+combination. For example, you may need to add "sp_off" to the "intel_iommu"
+argument for "GRUB_CMDLINE_LINUX_DEFAULT" in '/etc/default/grub'.
 
 #### 4.3.2. Pass-Through Individual Drives
 
