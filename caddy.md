@@ -15,7 +15,7 @@ This file contains all of the relevant information regarding Caddy.
 4.1\. [Debian Container Configuration](#debian-container-configuration)  
 4.2\. [Install Caddy](#42-install-caddy)  
 4.3\. [Reserve IP Address On Router](#44-reserve-ip-address-on-router)  
-5\. [Customization](#5-customization)  
+5\. [Configuration](#5-configuration)  
 
 ## 1. Caddy
 
@@ -73,7 +73,7 @@ Use the following specific settings for the LXC:
 
 <ins>General</ins>
 Node: pve01
-CT ID: 103
+CT ID: 250
 Name: caddy
 Unprivileged container: yes
 Provide a password
@@ -123,7 +123,7 @@ Refer to [Debian Container Configuration](common-procedures.md#41-debian-contain
 to configure the Debian Linux Container.
 
 Make sure to create a Caddy Administrator account with the username of
-"caddy_admin".
+"caddy_admin". You do not need to install Docker.
 
 ### 4.2. Install Caddy
 
@@ -136,6 +136,33 @@ section that is named "Debian, Ubuntu, Raspbian".
 Refer to [Reserve IP Address On Router](common-procedures.md#43-reserve-ip-address-on-router)
 reserve the desired IP address for the new Homepage LXC.
 
-## 5. Customization
+## 5. Configuration
 
-This section highlights the customization of the Caddy service.
+This section highlights the configuration of the Caddy service.
+
+### 5.1. Local HTTPS
+
+To configure local HTTPS to use secure applications on a local network, you must
+configure Caddy to use its internal Transport Layer Security (TLS) when acting
+as a reverse proxy.
+
+To do this, modify your "Caddyfile" located at '/etc/caddy/Caddyfile' with
+blocks for each service you want to access, similar to below:
+`:_caddy-port_ {
+    tls internal
+    reverse_proxy _destination-url_
+}`
+
+Now, whenever you navigate to 'https://_caddy-ip_:caddy-port_', you'll be
+routed to the '_destination-url_' with HTTPS. In order for this to actually
+work, you must trust Caddy's Root Certificate on each of the devices you are
+using. To do this, copy the root certificate from
+'/var/lib/caddy/.local/share/caddy/pki/authorities/local/root.crt' and install
+it into your device's OS or browser trust store.
+
+On Windows, double click on the 'root.crt' to install the certificate.
+On Linux, copy it to '/usr/local/share/ca-certificates/caddy-root.crt' and run
+`sudo update-ca-certificates`.
+
+**NOTE**: Each service you are trying to access may need additional
+configuration to allow HTTPS access via Caddy.
