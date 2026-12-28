@@ -95,7 +95,7 @@ should be OS agnostic as long as it has a working kernel.
 
 <ins>Disks</ins>
 Storage: local-lvm
-Disk size (GiB): 32
+Disk size (GiB): 64
 
 **NOTE**: This is just for the LXC filesystem. The storage allocation for
 recordings will be stored in a mount point added later on. If desired, you can
