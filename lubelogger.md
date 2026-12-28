@@ -14,8 +14,9 @@ This file contains all of the relevant information regarding LubeLogger.
 4\. [Post-Installation](#4-post-installation)  
 4.1\. [Debian Container Configuration](#debian-container-configuration)  
 4.2\. [Install LubeLogger](#42-install-lube-logger)  
-4.3\. [Access Server Via Browser](#43-access-server-via-browser)  
-4.4\. [Reserve IP Address On Router](#44-reserve-ip-address-on-router)  
+4.3\. [Users](#43-users)  
+4.4\. [Access Server Via Browser](#44-access-server-via-browser)  
+4.5\. [Reserve IP Address On Router](#45-reserve-ip-address-on-router)  
 5\. [Configuration](#5-configuration)  
 
 ## 1. LubeLogger
@@ -147,7 +148,18 @@ the initial LubeLogger Docker Compose contents and paste it into the
 Finally, run `docker compose up` to pull down the LubeLogger container image
 and start it for the first time.
 
-### 4.3. Access Server Via Browser
+### 4.3. Users
+
+In order to create users for LubeLogger, navigate to the "Settings" menu and
+"Enable Authentication". Create a username and password for the administrator
+account. For example, "lubelogger_admin" will be the administrator.
+
+After logging in as the administrator, navigate to the "Admin Panel" by clicking
+the dropdown arrow in the top-left. Click the 'Manage Tokens' button and
+'Generate' a new token for an email address. Copy this token and "Register" the
+account at the LubeLogger login screen.
+
+### 4.4. Access Server Via Browser
 
 Refer to [Access Server Via Browser](common-procedures.md#42-access-server-via-browser)
 to access the server.
@@ -157,7 +169,7 @@ The URL will be: http, the node's IP address, and a default port of 8080.
 **NOTE**: You will need to set a password for your server on the first login.
 Make sure to record this to use in the future.
 
-### 4.4. Reserve IP Address On Router
+### 4.5. Reserve IP Address On Router
 
 Refer to [Reserve IP Address On Router](common-procedures.md#43-reserve-ip-address-on-router)
 reserve the desired IP address for the new Homepage LXC.
