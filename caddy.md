@@ -160,9 +160,19 @@ using. To do this, copy the root certificate from
 '/var/lib/caddy/.local/share/caddy/pki/authorities/local/root.crt' and install
 it into your device's OS or browser trust store.
 
-On Windows, double click on the 'root.crt' to install the certificate.
+On Windows, double click on the 'caddy-root.crt' to "Install Certificate...".
+Usually, you would install it for the "Current User" and place all certificates
+in the "Trusted Root Certification Authorities" store.
+
 On Linux, copy it to '/usr/local/share/ca-certificates/caddy-root.crt' and run
-`sudo update-ca-certificates`.
+`sudo update-ca-certificates`. Or, you can run `sudo trust anchor --store
+caddy-root.crt` to do this automatically.
+
+On IOS, click on the 'caddy-root.crt' to add the profile. Go to the "Settings"
+app under the "VPN & Device Management" menu and install the profile. After the
+profile is installed, navigate to the "Certificate Trust Settings" menu under
+the "About" menu under the "General" menu and make sure to "Enable Full Trust
+for Root certificates" for the new Caddy certificate.
 
 **NOTE**: Each service you are trying to access may need additional
 configuration to allow HTTPS access via Caddy.
