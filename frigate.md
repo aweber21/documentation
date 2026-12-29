@@ -314,14 +314,14 @@ already configured to easily set up serving its time to other machines.
 
 Enter the 'Shell' of the Proxmox VE node and open '/etc/chrony/chrony.conf' in a
 text editor. Add an "allow" line with the subnet the node will allow to receive
-time synching requests from. For example, append the line 'allow 192.168.1.0/24'
+time synching requests from. For example, append the line 'allow 10.0.0.0/16'
 to the end of the file. Restart chrony using `systemctl restart chrony` for the
 changes to take effect.
 
 To verify NTP is set up correctly, navigate back to the 'Console' of the Frigate
 LXC. Log in and install 'ntpsec-ntpdate' using the command
 `sudo apt install ntpsec-ntpdate`. After it is finished, query the NTP server of
-the Proxmox host using the command `ntpdig 192.168.1.45`.
+the Proxmox host using the command `ntpdig 10.0.0.0`.
 
 ### 4.6. Update Shared Memory
 
