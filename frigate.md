@@ -366,4 +366,38 @@ reserve the desired IP address for the new Frigate LXC.
 
 This section highlights the different parts of Frigate configuration.
 
-### 5.?. Home Assistant Integration
+### 5.1. Home Assistant Integration
+
+To configure the Frigate integration with Home Assistant, you must first set up
+MQTT in Home Assistant. Refer to [MQTT](home-assistant.md#51-mqtt) for
+additional details.
+
+After MQTT is configured in Home Assistant, open the Frigate configuration and
+create an "mqtt" section with "enabled", "host", "user", and "password"
+attributes for the MQTT broker. These can be environment variables if desired.
+
+**NOTE**: Home Assistant requires ports 5000, 8554, and 8555 for all features so
+make sure Frigate exposes these.
+
+After MQTT is enabled and configured in Frigate, navigate back to Home Assistant
+and install the Frigate integration under "Marketplace" and add the integration
+under "Devices & Services" with the following settings:
+
+<ins>Frigate</ins>
+URL: http://_Home Assistant URL_:5000
+Validate SSL: yes
+Username: *blank*
+Password: *blank*
+Authentication mode: Frigate login
+
+**NOTE**: Use HTTP and port 5000 for unauthenticated communication between
+Frigate and Home Assistant. This should only be done if communication is kept on
+a local, trusted network. It allows for avoiding the need to configure
+certificates.
+
+If desired, you can configure the "Advanced Camera Card" (formerly known as
+"Frigate Card") and the Frigate Events Card to get better control from within
+Home Assistant. These can be installed under "Marketplace".
+
+You can also install a blueprint for Frigate mobile app notifications. This can
+be found in the Frigate documentation.

@@ -15,7 +15,8 @@ This file contains all of the relevant information regarding Home Assistant.
 4.1\. [Access Server Via Browser](#41-access-server-via-browser)  
 4.2\. [Users](#42-users)  
 4.3\. [Reserve IP Address On Router](#43-reserve-ip-address-on-router)  
-5\. [Web Interface](#5-web-interface)  
+5\. [Configuration](#5-configuration)  
+5.1\. [MQTT](#51-mqtt)  
 
 ## 1. Home Assistant
 
@@ -234,7 +235,31 @@ another device.
 Refer to [Reserve IP Address On Router](common-procedures.md#43-reserve-ip-address-on-router)
 reserve the desired IP address for the new Home Assistant virtual machine.
 
-## 5. Web Interface
+## 5. Configuration
 
-This section highlights the different sections of the Home Assistant web
-interface.
+This section highlights the configuration of Home Assistant.
+
+### 5.1. MQTT
+
+An MQTT broker is the central messaging server that receives, organizes, and
+routes data between your smart home devices and Home Assistant. MQTT uses a
+lightweight publish-and-subscribe model designed for fast, low-power local
+communication. The MQTT broker (server) can be ran standalone on another machine or
+alongside Home Assistant as an application. The MQTT integration (client) is
+what actually connects Home Assistant to the broker.
+
+To install the MQTT broker alongside Home Assistant, navigate to the "Apps" menu
+under "Settings" and click the 'Install app' button in the bottom left corner.
+Search for "MQTT" and select the "Mosquitto broker" application.
+
+After the MQTT app is installed, enable "Watchdog" for the application under
+it's "Info" tab, and then navigate to its "Configuration" tab to create a new
+login under the "Logins" section. This is a local account that is only used for
+MQTT connections outside of Home Assistant. Make it MQTT generic like
+"mqtt_user" and add a password that will be used outside of the Home Assistant
+installation.
+
+**NOTE**: By installing the MQTT application, the Home Assistant integration
+should automatically be configured. If not, navigate to the "Devices & Services"
+menu under "Settings" and click the 'Add integration' button in the bottom right
+to add the generic "MQTT" integration.
